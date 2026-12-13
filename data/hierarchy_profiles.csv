@@ -1,0 +1,5 @@
+profile,root_prior,root_reliability,gate_reliability,v1,v2,v3
+Fair,0.50,1.00,1.00,0.6250,0.7500,1.0000
+Flat root,0.50,0.50,1.00,0.6250,0.7500,0.7500
+Root-biased,0.20,0.90,0.95,0.7000,0.8800,0.9275
+Gate-noise,0.70,0.95,0.70,0.6750,0.7450,0.8325

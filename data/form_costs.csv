@@ -1,0 +1,9 @@
+model,policy,calls,input_tokens,decoded_mpixel
+Qwen3-VL-8B,Native,1,824.8,0.766
+Qwen3-VL-8B,Overview,1,269.3,0.201
+Qwen3-VL-8B,One crop,2,901.2,0.561
+Qwen3-VL-8B,Two crops,3,1662.8,1.082
+InternVL3.5-8B,Native,1,3441.6,0.766
+InternVL3.5-8B,Overview,1,3441.6,0.201
+InternVL3.5-8B,One crop,2,8070.0,0.557
+InternVL3.5-8B,Two crops,3,13242.8,1.079

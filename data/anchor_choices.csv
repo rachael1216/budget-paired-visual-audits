@@ -1,0 +1,8 @@
+model,pairs,selector_b1,branch_b1,distractor_b1,selector_b2,branch_b2,distractor_b2,both_selector,optimal_switches,anchor_loss_pp,anchor_ci95_low,anchor_ci95_high,non_anchor_loss_pp,non_anchor_ci95_low,non_anchor_ci95_high
+Qwen3-VL-4B,40,26,6,8,24,7,9,24,0,15.62,14.06,17.50,0.85,0.69,1.03
+Qwen3-VL-8B,40,40,0,0,39,0,1,39,0,12.81,12.50,13.44,0.64,0.58,0.74
+Qwen3-VL-32B,40,40,0,0,40,0,0,40,0,12.50,12.50,12.50,0.60,0.60,0.60
+InternVL3.5-8B,40,40,0,0,40,0,0,40,0,12.50,12.50,12.50,0.59,0.58,0.60
+MiniCPM-V4.5 (fast),40,37,1,2,35,3,2,35,0,13.75,12.81,15.00,0.62,0.59,0.67
+Fixed selector,40,40,0,0,40,0,0,40,0,12.50,,,0.60,,
+Optimal policy,40,0,40,0,40,0,0,0,40,0.00,,,0.00,,

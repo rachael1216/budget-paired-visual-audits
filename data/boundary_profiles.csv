@@ -1,0 +1,5 @@
+branch_prior,branch_reliability,selector_crossing,selector_reliability,selector_advantage,families,gpt_4_1_selector,gpt_5_mini_low_selector
+0.22,0.84,0.8225,0.74,-0.01858,24,24,23
+0.30,0.80,0.7540,0.74,-0.00352,24,24,23
+0.34,0.86,0.6192,0.74,0.03902,24,24,24
+0.38,0.88,0.5708,0.74,0.06060,24,24,22

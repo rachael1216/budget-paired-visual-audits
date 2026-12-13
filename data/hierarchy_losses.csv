@@ -1,0 +1,4 @@
+model,episodes,families,first_pp,first_low,first_high,later_pp,later_low,later_high,terminal_pp,terminal_low,terminal_high,bayes_terminal_percent,realized_percent,realized_low,realized_high
+Qwen3-VL-8B,160,40,0.61,0.06,1.39,24.52,22.26,26.70,5.73,3.61,7.96,62.43,53.75,43.75,63.13
+InternVL3.5-8B,160,40,0.96,0.26,1.85,22.20,20.33,24.12,14.30,10.23,18.92,63.98,57.50,46.87,68.12
+MiniCPM-V4.5 (fast),160,40,0.18,0.00,0.47,26.76,24.02,29.46,8.79,5.55,12.22,60.71,57.50,46.25,68.12

@@ -1,0 +1,9 @@
+model,scoring,contrast,estimate_pp,ci98_75_low,ci98_75_high
+Qwen3-VL-8B,Curated,selection,24.44,8.89,41.11
+Qwen3-VL-8B,Original,selection,10.56,-0.56,24.44
+InternVL3.5-8B,Curated,selection,5.00,-1.67,16.67
+InternVL3.5-8B,Original,selection,2.22,-2.22,11.11
+Qwen3-VL-8B,Curated,system,-13.33,-33.33,6.67
+Qwen3-VL-8B,Original,system,0.00,-13.33,13.33
+InternVL3.5-8B,Curated,system,-10.00,-26.67,0.00
+InternVL3.5-8B,Original,system,-6.67,-20.00,0.00
