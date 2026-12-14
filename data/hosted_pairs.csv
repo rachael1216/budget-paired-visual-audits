@@ -1,0 +1,5 @@
+model,condition,pairs,correct_b1,correct_b2,correct_both,selector_b1,distractor_b1
+GPT-4.1,Map alone,48,44,48,44,4,0
+GPT-4.1,Image and map,48,0,48,0,48,0
+GPT-5 mini,Map alone,48,47,48,47,0,1
+GPT-5 mini,Image and map,48,48,48,48,0,0

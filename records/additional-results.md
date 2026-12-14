@@ -11,7 +11,7 @@ An optimal budget switch is a branch-first decision at one read and a selector-f
 | GPT-4.1 | Image and map | 48/48 | 48/48 | 0/48 |
 | GPT-4.1 | Map only | 4/48 | 48/48 | 44/48 |
 
-Across the 864 held-out moving-boundary decisions per model, GPT-4.1 records 480 exact hits and GPT-5 mini (low effort) records 567. On the 96 GPT-4.1 states at selector reliability .74, the baseline records 48 hits, the one-read posterior aid 44, and the exact two-read value aid 96. The two-read aid reduces mean opportunity loss by 0.5524 pp. At the shared reliability, GPT-5 mini selects the selector in 23, 23, 24 and 22 of 24 families across the four profiles, in the order shown in [the profile table](../data/boundary_profiles.csv).
+Across the 864 held-out moving-boundary decisions per model, GPT-4.1 records 480 exact hits and GPT-5 mini (low effort) records 567. On the 96 GPT-4.1 states at selector reliability 0.74, the baseline records 48 hits, the one-read posterior aid 44, and the exact two-read value aid 96. The two-read aid reduces mean opportunity loss by 0.5524 pp. At the shared reliability, GPT-5 mini selects the selector in 23, 23, 24 and 22 of 24 families across the four profiles, in the order shown in [the profile table](../data/boundary_profiles.csv).
 
 ## Hierarchy by profile
 

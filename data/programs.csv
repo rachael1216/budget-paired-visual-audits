@@ -1,0 +1,4 @@
+policy,worlds,expected_accuracy,observed_correct,terminal_loss_pp
+Root and both gates,160,0.5000,69,0
+Observed route,160,0.8775,138,0
+Optimal policy,160,0.8775,140,0

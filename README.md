@@ -21,19 +21,33 @@ python scripts/verify_results.py
 python scripts/render_figures.py --out figures
 ~~~
 
-The checks use exact fractions for the controlled decisions. They replay the recorded search, recompute losses on the budget pairs, count page-level agreements, and recover the eight paired FUNSD estimates and their 98.75% bootstrap intervals. The second command writes five vector PDFs. Neither script needs a GPU or a model API.
+The checks replay the recorded three-read example, compute losses on the budget pairs, check the program references and recover all eight paired FUNSD contrasts and their 98.75% bootstrap intervals. The default drawing command writes seven PDFs. Neither script needs a GPU or a model API.
+
+### Reproduce all nine figures
+
+Figures 2 and 6 also use the source images. Obtain `confirmation/assets/confirm_00.png` from the [original arXiv source](https://arxiv.org/src/2611.24867v1) and `dataset.zip` from the [FUNSD authors](https://guillaumejaume.github.io/FUNSD/download/). Keep the FUNSD archive intact. With the two files in the current directory, run
+
+~~~sh
+python scripts/render_figures.py --out figures --stimulus confirm_00.png --funsd dataset.zip
+~~~
+
+The script checks the image hashes before plotting. The figure PDFs preserve vector labels and geometry. The archived window rendering and document scans remain raster data. See [image sources](records/data.md#illustrated-examples) for the meaning of each overlay.
 
 ## Guide to the figures
 
 | Figure | Question | Starting point |
 | --- | --- | --- |
-| 1 | When should a reader open the route field? | [Exact evaluator](scripts/audit.py) and [first choices](data/anchor_choices.csv) |
-| 2 | How does the best choice depend on read reliability? | [Four sets of probabilities](data/boundary_profiles.csv) |
-| 3 | At which read did a search lose value? | [Stage summaries](data/hierarchy_losses.csv) and [one recorded search](data/recorded_trace.csv) |
-| 4 | On how many pages could changing the crop affect the score? | [Page outcomes](data/form_page_outcomes.csv) and [calculation](records/page-analysis.md) |
-| 5 | Do the conclusions change with the comparator or the scoring rule? | [Paired estimates](data/form_contrasts.csv) and [costs](data/form_costs.csv) |
+| 1 | When should a reader open the route field? | [First choices](data/anchor_choices.csv) and [exact evaluator](scripts/audit.py) |
+| 2 | Which allowance accounts for the difference between input formats? | [Hosted pairs](data/hosted_pairs.csv) |
+| 3 | How does the best choice depend on read reliability? | [Four parameter profiles](data/boundary_profiles.csv) |
+| 4 | Which gate leads to the answer? | [Hierarchy](data/hierarchy_profiles.csv) and [program comparisons](data/programs.csv) |
+| 5 | At which read did a search lose value? | [Stage summaries](data/hierarchy_losses.csv) and [one recorded search](data/recorded_trace.csv) |
+| 6 | Where does a field end? | [Two annotated FUNSD examples](records/data.md#illustrated-examples) |
+| 7 | On how many pages could changing the crop affect the score? | [Page outcomes](data/form_page_outcomes.csv) and [calculation](records/page-analysis.md) |
+| 8 | What changes with the comparator or scoring rule? | [Paired estimates](data/form_contrasts.csv) |
+| 9 | How do calls and input tokens compare with whole-page reading? | [Costs](data/form_costs.csv) and [page outcomes](data/form_page_outcomes.csv) |
 
-The page analysis explains why choosing well among six enlargements can yield a substantial gain even when reading the whole page once gives the best score. The [additional results](records/additional-results.md) cover hosted model comparisons, alternative scoring conventions and tests of how histories are presented.
+The [additional results](records/additional-results.md) cover hosted model comparisons, alternative scoring conventions and tests of how histories are presented.
 
 ## Scope of the records
 
