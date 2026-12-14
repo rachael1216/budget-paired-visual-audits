@@ -1,10 +1,17 @@
 # Choosing What to Observe
 
-Reproducibility records for **Choosing What to Observe: Budget-Paired Audits of Visual Agents** by Ruiqi Liu, Jinming Li, Mo Wang, Yang Lu and Yanlan Kang. The [original preprint and its source archive](https://arxiv.org/abs/2611.24867v1) provide the source for the reported measurements.
+**Budget-Paired Audits of Visual Agents**  
+Ruiqi Liu, Jinming Li, Mo Wang, Yang Lu and Yanlan Kang
 
-## Reproduce the figures and reported contrasts
+[Paper on arXiv](https://arxiv.org/abs/2611.24867) · [Experimental protocols](records/protocols.md) · [Results by condition](records/additional-results.md) · [Data dictionary](records/data.md)
 
-Run from the repository root with Python 3.10–3.12.
+An invoice has two tables and a field that tells you which table applies. With two reads available, open that field first. With only one read, try a table. The study asks whether a visual agent changes its first choice when the same problem is put to it with less time to look.
+
+This repository contains the data and calculations for the revised manuscript. The [original source archive](https://arxiv.org/src/2611.24867v1) is the source of the experimental measurements. The analyses below use those measurements and fixed mathematical examples.
+
+## Reproduce the results
+
+Use Python 3.10–3.12. Run the following commands from the repository root.
 
 ~~~sh
 python -m venv .venv
@@ -14,16 +21,20 @@ python scripts/verify_results.py
 python scripts/render_figures.py --out figures
 ~~~
 
-The verification script evaluates the fair anchor and hierarchy examples with exact rational arithmetic. It checks the reported budget-anchor losses and rebuilds the FUNSD contrasts and all eight confidence intervals from the page-level outcomes. The render script exports the three manuscript figures as vector PDFs.
+The checks use exact fractions for the controlled decisions. They replay the recorded search, recompute losses on the budget pairs, count page-level agreements, and recover the eight paired FUNSD estimates and their 98.75% bootstrap intervals. The second command writes five vector PDFs. Neither script needs a GPU or a model API.
 
-## Records and data
+## Guide to the figures
 
-| Resource | Contents |
-| --- | --- |
-| [Protocols](records/protocols.md) | Task construction, model interfaces, split sizes, resampling and deployment details |
-| [Additional results](records/additional-results.md) | Hosted follow-ups, hierarchy controls, terminal-presentation tests and scoring sensitivity |
-| [Data dictionary and provenance](records/data.md) | Units, column meanings and locations in the original source archive |
-| [Recorded data](data/) | Anchor and trajectory summaries, one recorded trajectory, page-paired outcomes and system costs |
-| [Exact evaluator](scripts/audit.py) | Binary posterior updates, optimal finite-horizon values and terminal loss |
+| Figure | Question | Starting point |
+| --- | --- | --- |
+| 1 | When should a reader open the route field? | [Exact evaluator](scripts/audit.py) and [first choices](data/anchor_choices.csv) |
+| 2 | How does the best choice depend on read reliability? | [Four sets of probabilities](data/boundary_profiles.csv) |
+| 3 | At which read did a search lose value? | [Stage summaries](data/hierarchy_losses.csv) and [one recorded search](data/recorded_trace.csv) |
+| 4 | On how many pages could changing the crop affect the score? | [Page outcomes](data/form_page_outcomes.csv) and [calculation](records/page-analysis.md) |
+| 5 | Do the conclusions change with the comparator or the scoring rule? | [Paired estimates](data/form_contrasts.csv) and [costs](data/form_costs.csv) |
 
-The release supports independent reanalysis of the reported FUNSD page-level scores and re-rendering of all figures. A full inference rerun requires the original frozen input manifests, serialized prompts, model replies, model revisions and runtime logs. Those inputs are absent from the arXiv source archive used to prepare these records. The page indices are positions in the published evaluation order.
+The page analysis explains why choosing well among six enlargements can yield a substantial gain even when reading the whole page once gives the best score. The [additional results](records/additional-results.md) cover hosted model comparisons, alternative scoring conventions and tests of how histories are presented.
+
+## Scope of the records
+
+The files permit independent analysis of the published correctness indicators and summaries. The original arXiv archive does not contain the complete frozen input manifests, serialized prompts, raw model replies, model revisions or runtime logs needed for a full inference rerun. Page indices give the evaluation order. No scans or personal details from the forms are distributed here.

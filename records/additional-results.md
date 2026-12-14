@@ -48,6 +48,8 @@ The original study evaluates six public histories in three presentations per fam
 
 ## More detailed form scoring
 
+The [page analysis](page-analysis.md) shows how the composition of the crop comparison changes under the two reference definitions. It also pairs the two crop procedures with native reading.
+
 Original/revised text and base/punctuation-space normalization produce four scores on identical model outputs. The table gives one-crop selection minus the uniform cached reader in pp. The two diagonal cells enter the manuscript. The other two cells are descriptive.
 
 | Reference text | Normalizer | Qwen3-VL-8B | InternVL3.5-8B |

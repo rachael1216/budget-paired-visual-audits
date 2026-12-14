@@ -1,0 +1,5 @@
+model,scoring,pages,overview_correct,covered,correct_covered,correct_uncovered
+Qwen3-VL-8B,Curated,30,14,19,17,7
+Qwen3-VL-8B,Original,30,10,17,11,4
+InternVL3.5-8B,Curated,30,21,15,13,9
+InternVL3.5-8B,Original,30,14,14,8,6

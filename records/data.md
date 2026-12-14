@@ -11,6 +11,15 @@ All reported measurements below come from the [v1 preprint source](https://arxiv
 | [recorded_trace.csv](../data/recorded_trace.csv) | Published fair-profile Qwen3-VL-8B trace. Acquisition and terminal losses are in pp. Terminal value is on a 0–1 scale. | `recorded_trace.tex` |
 | [form_page_outcomes.csv](../data/form_page_outcomes.csv) | One row per model, page index and scorer. Native, one-crop and two-crop correctness are binary. Uniform-reader values count correct probes out of six. | `document_page_pairs_qwen8.tex`, `document_page_pairs_intern8.tex` |
 | [form_contrasts.csv](../data/form_contrasts.csv) | Paired means and 98.75% intervals in pp. Selection is one crop minus the uniform cached reader. System is two crops minus the native whole image. | `document_primary_table.tex`, `new_document_sensitivity.tex` |
+| [form_controls.csv](../data/form_controls.csv) | Counts out of thirty pages. Coverage means at least 95% of an accepted answer box. The last two fields count correct selected answers above and below this threshold. Overview correct counts are recovered from the published percentages and denominator. | `new_document_controls.tex`, `document_reader_decomposition.tex` |
 | [form_costs.csv](../data/form_costs.csv) | Mean calls, input tokens and decoded megapixels per page, including repeated overviews. | `document_deployment_comparison.tex` |
 
 The open-model request accounting and development gates are documented in `open_model_methods.tex`, `open_model_coverage.tex` and `open_cost_details.tex`. The hierarchy and form protocol details are in `new_panel_methods.tex`, including the coverage and cost tables it inputs. `open_terminal_details.tex` reports the fixed-history presentation intervention, and `scoring_factorial_appendix.tex` records the four scoring definitions. Original pilot and intervention results remain available in `appendix_body.tex` and its inputs.
+
+## Revised calculations
+
+The [page analysis](page-analysis.md) groups the original page indicators and counts the questions on which two procedures differ. The four curves in Figure 2 evaluate the exact decision model for each profile over a common plotting grid. Only the dots correspond to the common reliability .74. The lines are theoretical values, independent of model choices. The fixed program that reads the root and both gates leaves every answer bit unobserved. Its expected loss is 37.75 pp, computed from the mean of the four optimal values less one half. The separate 37.42 pp figure in the [profile results](additional-results.md) is the mean conditional loss on the recorded searches.
+
+## Marks in the manuscript
+
+The institutional marks are from the original preprint. Family and developer marks identify model entries in the tables. The sources are the [QwenLM profile](https://github.com/QwenLM), [OpenGVLab profile](https://github.com/OpenGVLab) for InternVL, [MiniCPM project icon](https://github.com/OpenBMB/MiniCPM-V/blob/main/web_demos/minicpm-o_2.6/web_server/public/favicon.svg) and [OpenAI profile](https://github.com/openai) for the two GPT models. Variants in the same family share a mark.

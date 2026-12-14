@@ -43,11 +43,18 @@ def verify_exact_values():
         advantage = task.q((), 2, "S") - best_alternative
         check_close(float(advantage), float(row["selector_advantage"]), 0.0000051, row["branch_prior"])
 
+    profile_values = []
     for row in read_csv("hierarchy_profiles.csv"):
         task = hierarchy(row["root_prior"], row["root_reliability"], row["gate_reliability"])
         for budget in range(1, 4):
             check_equal(task.value((), budget), probability(row[f"v{budget}"]),
                         (row["profile"], budget))
+
+        profile_values.append(task.value((), 3))
+        gates = (("R", 0), ("G0", 1), ("G1", 0))
+        check_equal(task.value(gates, 0), Fraction(1, 2), "all gates and no leaves")
+    fixed_loss = sum(profile_values) / len(profile_values) - Fraction(1, 2)
+    check_equal(100*fixed_loss, Fraction("37.75"), "expected loss of fixed role order")
 
     task = hierarchy("0.5", "1", "1")
     history = ()
@@ -75,6 +82,56 @@ def verify_anchors():
         misses_b2 = pairs - int(row["selector_b2"])
         anchor_loss = 25 * (misses_b1 + misses_b2) / (2 * pairs)
         check_close(anchor_loss, float(row["anchor_loss_pp"]), 0.00501, row["model"])
+
+
+def page_summary(pages):
+    """Partition by the number of correct menu entries, not by answer strings."""
+    k = [int(row["uniform_correct_out_of_6"]) for row in pages]
+    selected = [int(row["one_crop_correct"]) for row in pages]
+    if not all(0 <= count <= 6 and (0 < count < 6 or pick == count // 6)
+               for count, pick in zip(k, selected)):
+        raise ValueError("Selection inconsistent with six cached scores")
+    mixed = [i for i, count in enumerate(k) if 0 < count < 6]
+    return (k.count(6), len(mixed), k.count(0),
+            sum(selected[i] for i in mixed), sum(k[i] for i in mixed))
+
+
+def verify_opportunity():
+    """Reproduce the page counts and attainable improvements at one crop."""
+    expected = {
+        ("Qwen3-VL-8B", "Curated"): (12, 14, 4, 12, 28),
+        ("Qwen3-VL-8B", "Original"): (9, 8, 13, 6, 17),
+        ("InternVL3.5-8B", "Curated"): (20, 3, 7, 2, 3),
+        ("InternVL3.5-8B", "Original"): (13, 2, 15, 1, 2),
+    }
+    controls = {(row["model"], row["scoring"]): row for row in read_csv("form_controls.csv")}
+    rows = read_csv("form_page_outcomes.csv")
+    for key, reference in expected.items():
+        pages = [r for r in rows if (r["model"], r["scoring"]) == key]
+        ctl = controls[key]
+        check_equal(int(ctl["pages"]), len(pages), key)
+        check_equal(int(ctl["correct_covered"]) + int(ctl["correct_uncovered"]),
+                    sum(int(row["one_crop_correct"]) for row in pages), key)
+        counts = page_summary(pages)
+        check_equal(counts, reference, key)
+        all_right, mixed, all_wrong, chosen, hits = counts
+        gain = (chosen - Fraction(hits, 6)) / len(pages)
+        ceiling = (mixed - Fraction(hits, 6)) / len(pages)
+        target = next(r for r in read_csv("form_contrasts.csv")
+                      if (r["model"], r["scoring"]) == key and r["contrast"] == "selection")
+        check_close(float(100 * gain), float(target["estimate_pp"]), .00501, key)
+        print(f"{key} all/mixed/none {all_right}/{mixed}/{all_wrong}, "
+              f"chosen {chosen}/{mixed}, uniform {hits}/{6*mixed}, "
+              f"gain {float(100*gain):.2f} pp, maximum {float(100*ceiling):.2f} pp")
+        for alt in ("one_crop_correct", "two_crops_correct"):
+            paired = [sum((int(row[alt]), int(row["native_correct"])) == pair
+                          for row in pages) for pair in ((1, 1), (1, 0), (0, 1), (0, 0))]
+            if alt == "two_crops_correct":
+                target = next(r for r in read_csv("form_contrasts.csv")
+                              if (r["model"], r["scoring"]) == key and r["contrast"] == "system")
+                difference = 100 * (paired[1] - paired[2]) / len(pages)
+                check_close(difference, float(target["estimate_pp"]), .00501, key)
+            print(f"  {alt} vs native (both, crop only, native only, neither) {paired}")
 
 
 def verify_forms():
@@ -112,4 +169,5 @@ if __name__ == "__main__":
     verify_exact_values()
     verify_anchors()
     verify_forms()
+    verify_opportunity()
     print("\nExact values, trace losses, anchor losses and paired form results verified.")

@@ -1,4 +1,4 @@
-"""Render the three vector figures for the revised manuscript."""
+"""Render the five vector figures for the revised manuscript."""
 
 import argparse
 from pathlib import Path
@@ -11,7 +11,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
 from audit import switch
-from verify_results import read_csv
+from verify_results import page_summary, read_csv
 
 INK = "#182831"
 MUTED = "#4C5E68"
@@ -207,13 +207,83 @@ def form_contrasts():
     return figure
 
 
+def boundaries():
+    """Exact two-read advantages. Lines are theoretical, without model fits."""
+    height = 3.46
+    figure, base = canvas(height)
+    rows = read_csv("boundary_profiles.csv")
+    for i, row in enumerate(rows):
+        x0, y0 = .55 + 3.04 * (i % 2), 2.01 - 1.535 * (i // 2)
+        ax = figure.add_axes([x0/WIDTH, y0/height, 2.72/WIDTH, 1.06/height])
+        prior, rel = row["branch_prior"], row["branch_reliability"]
+        xs = [i/200 for i in range(100, 201)]
+        def advantage(rho):
+            task = switch(prior, rel, rho)
+            other = max(task.q((), 2, a) for a in task.legal_regions(()) if a != "S")
+            return float(100 * (task.q((), 2, "S") - other))
+        ys = [advantage(v) for v in xs]
+        ax.axhline(0, color=MUTED, lw=.75)
+        ax.axvline(.74, color=MUTED, lw=.75, ls=(0, (3, 2)))
+        ax.plot(xs, ys, color=INK, lw=1.4)
+        val = advantage(.74)
+        col = RUST if val < 0 else BLUE
+        ax.plot([.74], [val], "o", color=col, markersize=5, markeredgecolor="white", mew=.65)
+        ax.text(.72, val + 2.3, f"{val:+.2f}", ha="right", color=col, weight="bold", fontsize=8.4)
+        ax.set(xlim=(.50, 1), ylim=(-6, 17), xticks=[.50, .60, .74, .90, 1],
+               yticks=[-5, 0, 5, 10, 15])
+        if i < 2:
+            ax.set_xticklabels([])
+        if i % 2:
+            ax.set_yticklabels([])
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.tick_params(axis="both", length=2.2, pad=2)
+        ax.set_title(f"({chr(97+i)})  " + rf"$p = {prior},\ r = {rel}$", loc="left",
+                     pad=4, fontsize=9.2, weight="semibold")
+    base.text(.085, 1.78, "Selector advantage (pp)", ha="center", va="center", rotation=90)
+    base.text(3.41, .065, r"Selector reliability $\rho$", ha="center", va="center")
+    return figure
+
+
+def opportunities():
+    height = 2.12
+    figure, base = canvas(height)
+    rows = read_csv("form_page_outcomes.csv")
+    models = list(dict.fromkeys(row["model"] for row in rows))
+    colors = [BLUE, RUST, "#D3DCDF"]
+    for x, name, col in zip([.1, 2.11, 4.26],
+                            ["All six correct", "Some correct", "None correct"], colors):
+        base.add_patch(Rectangle((x, 1.86), .135, .135, facecolor=col, lw=0))
+        base.text(x+.2, 1.928, name, va="center", fontsize=8.9)
+    left, dx = 2.15, .1415
+    for i, model in enumerate(models):
+        for j, scorer in enumerate(["Curated", "Original"]):
+            pages = [r for r in rows if (r["model"], r["scoring"]) == (model, scorer)]
+            counts = page_summary(pages)[:3]
+            y = 1.50 - .84 * i - .39 * j
+            if not j:
+                base.text(.062, y, model, va="center", fontsize=8.4, weight="semibold")
+            base.text(1.97, y, scorer, ha="right", va="center", fontsize=8.4)
+            n = 0
+            for count, col in zip(counts, colors):
+                base.add_patch(Rectangle((left+n*dx, y-.14), count*dx-.025, .28,
+                                         facecolor=col, lw=0))
+                base.text(left+(n+count/2)*dx-.0125, y, str(count),
+                          ha="center", va="center", weight="bold",
+                          color=INK if col == colors[-1] else "white", fontsize=8.5)
+                n += count
+    base.plot([.06,6.39],[.885,.885], color=GRID, lw=.7)
+    return figure
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("figures"))
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     figures = [("budget-pair", budget_pair),
+               ("selector-advantage", boundaries),
                ("trajectory-loss", trajectory_loss),
+               ("crop-outcomes", opportunities),
                ("form-contrasts", form_contrasts)]
     for name, draw in figures:
         figure = draw()
