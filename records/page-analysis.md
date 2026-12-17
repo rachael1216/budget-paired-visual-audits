@@ -45,4 +45,4 @@ The whole page answers a different question. Even the best of the six recorded a
 
 ## How to check the arithmetic
 
-Run *scripts/derived.py* and *scripts/verify_results.py* from the unpacked reproduction package. The first counts recoverable errors and checks each comparison with the native page. The second checks the constant-score pages, mixed-page counts and paired bootstrap estimates. The [overview and coverage counts](../data/form_controls.csv) are published aggregates. They cannot identify which particular crop gave a given string.
+Run `python3 scripts/verify_results.py` from the unpacked reproduction package with NumPy installed. The check matches the two published tables against the CSV, then recomputes the paired gains, opportunity bounds and eight bootstrap intervals. The [overview and coverage counts](../data/form_controls.csv) are published aggregates. They cannot identify which particular crop gave a given string.

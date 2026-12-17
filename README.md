@@ -1,35 +1,38 @@
-# Choosing What to Observe
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.24867"><img src="assets/impf-ai.png" width="370" alt="Institute of Medical Philosophy &amp; Future AI (IMPF-AI)"></a>
+</p>
 
-**Budget-Paired Audits of Visual Agents**  
-Ruiqi Liu, Jinming Li, Mo Wang, Yang Lu and Yanlan Kang
+<h1 align="center">Choosing What to Observe</h1>
+<p align="center">
+  <strong>Budget-Paired Audits of Visual Agents</strong>
+</p>
+<p align="center">
+  Ruiqi Liu &nbsp; · &nbsp; Jinming Li &nbsp; · &nbsp; Mo Wang &nbsp; · &nbsp; Yang Lu &nbsp; · &nbsp; Yanlan Kang
+</p>
+<p align="center">
+  <a href="paper/choosing-what-to-observe.pdf"><strong>Revised paper (PDF)</strong></a> &nbsp; · &nbsp;
+  <a href="https://arxiv.org/abs/2611.24867">arXiv</a> &nbsp; · &nbsp;
+  <a href="original-records/">Original tables</a> &nbsp; · &nbsp;
+  <a href="data/">Data</a> &nbsp; · &nbsp;
+  <a href="https://github.com/rachael1216/choosing-what-to-observe/raw/refs/heads/main/reproducibility.zip">Reproduction package (ZIP)</a>
+</p>
 
-[Paper](https://arxiv.org/abs/2611.24867) · [PDF](https://arxiv.org/pdf/2611.24867) · [Original source](https://arxiv.org/src/2611.24867v1) · [Data](data/) · [Original tables](original-records/) · [Experimental records](records/) · [Reproduction package](reproducibility.zip)
+An invoice has two price tables. An entry at the top tells you which one applies. With time to read two entries, you would begin at the top. **Where would you begin if you could read only one?**
 
-An invoice has two tables and a field that tells the reader which table applies. With two reads, the reader should look up that field first. With one read, it pays to try a table. We ask how often the same reader makes both choices correctly on the same invoice.
+<p align="center">
+  <a href="paper/choosing-what-to-observe.pdf"><img src="assets/teaser.jpg" width="100%" alt="With two reads the route leads to the right table. With one read a table gives 75% expected accuracy and the route gives 50%. The panels compare five models, three-read searches and thirty scanned forms."></a>
+</p>
 
-## What the records show
+## The same invoice, twice
 
-| Experiment | Source tables | Data for analysis |
-| --- | --- | --- |
-| First choices | [Role counts](original-records/open_model_main_table.tex) and [matched pairs](original-records/open_budget_pairs.tex) for five models | [Counts over forty pairs per model](data/anchor_choices.csv) |
-| Two reads | [Four settings](original-records/boundary_profiles.tex) in which the preferred first choice changes with reliability | [Parameters and selector counts](data/boundary_profiles.csv) |
-| Three reads | [Task parameters](original-records/hierarchy_profiles.tex), [program outcomes](original-records/hierarchy_programs.tex) and [loss by stage](original-records/hierarchy_loss_intervals.tex) | [Profiles](data/hierarchy_profiles.csv), [programs](data/programs.csv) and [model results](data/hierarchy_losses.csv) |
-| Scanned forms | Thirty pages each for [Qwen](original-records/document_page_pairs_qwen8.tex) and [InternVL](original-records/document_page_pairs_intern8.tex) | [Page outcomes under both scoring rules](data/form_page_outcomes.csv) |
+Two models chose the route on all forty two-read trials. Both also chose it every time they had just one read. Across [five open-weight models](data/anchor_choices.csv), none made the best opening choice at both budgets on a single matched pair.
 
-## Worked examples
+The [three-read searches](data/hierarchy_losses.csv) tell us when the reader went astray. For each of three models, the first decision cost less than one percentage point in expected accuracy. The next two together cost 22 to 27 points.
 
-An unequal-prior example makes three different predictions. Reading T gives the most information, F gives the best immediate answer, and S permits a certain answer with two reads. In the noisy example with table prior 0.30 and reliability 0.86, the first decision changes at 89/135 and the second decision after a positive table reading changes at 89/105. Direct enumeration of the latent assignments checks both results.
+On [thirty scanned forms](records/page-analysis.md), Qwen3-VL-8B picked a successful crop on twelve of the fourteen pages where the choice mattered. Under the same curated scoring rule, reading the whole page once gave 25 correct answers, one more than selecting a crop.
 
-## Checking the calculations
+## Research materials
 
-Unpack [reproducibility.zip](https://github.com/rachael1216/choosing-what-to-observe/raw/refs/heads/main/reproducibility.zip). In the directory containing `scripts/` and `data/`, run `python3 scripts/classics.py` and `python3 scripts/derived.py`. Each check uses only the Python standard library.
-
-* **Two reads.** At selector reliability 0.74, always opening the selector costs 0.5524 percentage points on average across the four [settings](data/boundary_profiles.csv). The calculation checks each exact crossing against backward induction.
-* **Three reads.** Following the reported directions gives 87.75% expected accuracy across the four [profiles](data/hierarchy_profiles.csv). The observed-route and optimal programs scored [138 and 140 out of 160](data/programs.csv) on the sampled cases.
-* **Scanned forms.** A choice can help only when the [six recorded crop outcomes](data/form_page_outcomes.csv) include both correct and incorrect responses. Under each scoring rule Qwen missed two pages with a correct option available and InternVL missed one. The [page analysis](records/page-analysis.md) gives the calculation.
-
-## Provenance
-
-The tables come from the first arXiv submission. The [manifest](original-records/manifest.csv) lists the original TeX filename, inclusive line numbers counted from one, and SHA-256 digests for each source file and excerpt. Each excerpt preserves one complete `tabular` block byte for byte, including its final LF. The original tables use ASCII and LF line endings. Captions, labels, surrounding prose and other material outside the blocks are omitted. The page numbers in the form tables give evaluation order. C and O denote curated and original scoring.
-
-The [CSV files](data/) transcribe published scores and summaries alongside calculated quantities identified in the [data dictionary](records/data.md). They support reanalysis of the recorded outcomes. The complete prompts, raw model replies and inference logs needed to repeat model collection are unavailable here. The table excerpts contain no scans or field values.
+- [Original tables](original-records/) and [source manifest](original-records/manifest.csv) preserve eight numerical tables from [the first arXiv submission](https://arxiv.org/src/2611.24867v1).
+- [Data](data/) and the [column guide](records/data.md) cover first choices, search histories, page outcomes and reading costs. The [protocols](records/protocols.md) describe the experiments and scoring rules.
+- [Download the reproduction package](https://github.com/rachael1216/choosing-what-to-observe/raw/refs/heads/main/reproducibility.zip) to check the calculations, including the four switching thresholds and eight paired intervals. The archive contains the data, numerical checks and reference output. Full model replies and inference logs are unavailable.
