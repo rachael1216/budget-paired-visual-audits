@@ -37,6 +37,12 @@ The native and crop systems saw the same thirty questions. These paired counts u
 
 For instance, Qwen gained one and lost five when using two crops. The net change was $100(1-5)/30=-13.33$ pp. This comparison includes the full cost and input differences between procedures. See [deployment counts](../data/form_costs.csv) for calls, input tokens and decoded image area.
 
+## What the gain leaves out
+
+The difference between the maximum and the observed gain is the percentage of pages on which a correct option existed but the selected reply was wrong. Qwen missed two such pages under each scoring rule. They were pages 11 and 27 under curated scoring and 11 and 13 under the original scoring. InternVL missed page 8 in both cases. Consequently the difference in the two gains between scoring rules equals the difference in the available gains for these thirty questions.
+
+The whole page answers a different question. Even the best of the six recorded answers per page would have scored only 26/30 for Qwen and 23/30 for InternVL under curated scoring. Native reading gave 25/30 for each. A different crop menu or a fresh inference would change the set of alternatives.
+
 ## How to check the arithmetic
 
-Run the [verification script](../scripts/verify_results.py) from the repository root. Its page summary checks that on constant-score pages the chosen response has the common score. It verifies the mixed-page counts and prints all four paired outcomes under both reference definitions. The [figure script](../scripts/render_figures.py) reads the same unaggregated rows for Figure 7. Additional [overview and coverage counts](../data/form_controls.csv) describe the fixed readers and selected rectangles. These are published aggregates, so they cannot identify which particular crop returned a given string.
+Run *scripts/derived.py* and *scripts/verify_results.py* from the unpacked reproduction package. The first counts recoverable errors and checks each comparison with the native page. The second checks the constant-score pages, mixed-page counts and paired bootstrap estimates. The [overview and coverage counts](../data/form_controls.csv) are published aggregates. They cannot identify which particular crop gave a given string.
